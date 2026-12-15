@@ -241,7 +241,7 @@ def calculate_ear(landmarks, eye_indices, width, height):
 # 5. DETECTION STATUS
 # ==========================================
 
-def get_status(duration):
+def get_detection_status(duration):
 
     if duration < BLINK_MAX_DURATION:
         return "BLINKING"
@@ -421,7 +421,7 @@ def camera_loop():
 
                         closure_duration = now - eye_closed_start
 
-                        status = get_status(closure_duration)
+                        status = get_detection_status(closure_duration)
                         eye_state = "CLOSED"
 
                     else:
@@ -574,10 +574,6 @@ def camera_loop():
                 elif not is_monitoring:
                     previous_eye_state = None
                     current_closed_log_id = None
-
-                # ==========================================
-                # RECORD MICROSLEEP VIDEO
-                # ==========================================
 
                 # ==========================================
                 # RECORD MICROSLEEP VIDEO
